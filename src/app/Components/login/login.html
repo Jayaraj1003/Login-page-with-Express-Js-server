@@ -1,0 +1,110 @@
+<div class="login-page">
+  <div class="login-shell">
+    <!-- Brand / marketing panel -->
+    <aside class="brand-panel">
+      <div class="brand-panel-inner">
+        <div class="brand-mark-lg" aria-hidden="true">N</div>
+        <p class="brand-kicker">NORTHSTAR WORKSPACE</p>
+        <h1>Your workspace, securely signed in.</h1>
+        <p class="brand-copy">
+          One account for everything. Your credentials are validated by the API and
+          your role decides what you can access — admins get the dashboard, members
+          get their home workspace.
+        </p>
+        <ul class="brand-points">
+          <li>API-validated credentials</li>
+          <li>Role-based access control</li>
+          <li>Secure session management</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Login form panel -->
+    <main class="form-panel">
+      <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onLogin()" novalidate>
+        <h2>Welcome back</h2>
+        <p class="subtitle">Sign in to continue to your account</p>
+
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            [class.is-invalid]="submitted && form['email'].invalid"
+          />
+          @if (submitted && form['email'].hasError('required')) {
+            <small class="error">Email is required.</small>
+          }
+          @if (submitted && form['email'].hasError('email')) {
+            <small class="error">Please enter a valid email address.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              [class.is-invalid]="submitted && form['password'].invalid"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+          @if (submitted && form['password'].hasError('required')) {
+            <small class="error">Password is required.</small>
+          }
+          @if (submitted && form['password'].hasError('minlength')) {
+            <small class="error">Password must contain at least 6 characters.</small>
+          }
+        </div>
+
+        <div class="remember-row">
+          <label class="checkbox">
+            <input type="checkbox" formControlName="remember" />
+            <span>Remember me</span>
+          </label>
+        </div>
+
+        @if (errorMessage) {
+          <div class="api-error" role="alert">{{ errorMessage }}</div>
+        }
+
+        <button type="submit" class="login-btn" [disabled]="loading">
+          @if (loading) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            Signing in…
+          } @else {
+            Sign in
+          }
+        </button>
+      </form>
+
+      <!-- Quick demo credentials -->
+      <div class="demo-box">
+        <p class="demo-title">Demo accounts</p>
+        <div class="demo-grid">
+          <div class="demo-item">
+            <span class="demo-role admin">Admin</span>
+            <code>jayaraj@gmail.com / Pass@123</code>
+          </div>
+          <div class="demo-item">
+            <span class="demo-role user">User</span>
+            <code>dharanishree@gmail.com / Pass@123</code>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

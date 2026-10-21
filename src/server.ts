@@ -6,23 +6,48 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { GlobalConstant } from './app/Constant/constant';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
+/** Parse JSON request bodies for API endpoints. */
+app.use(express.json());
+
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
+ * Login API - validates credentials against the user store and returns the
+ * matching user (with role) so the app can enforce role-based access.
  *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * This endpoint is used in production SSR mode. During development (`ng serve`)
+ * the Angular dev server does not execute this Express middleware, so `/api`
+ * requests are proxied to the standalone API server (server/api-server.mjs)
+ * via src/proxy.conf.json.
  */
+app.post('/api/login', (req, res) => {
+  const { email, password } = req.body ?? {};
+
+  if (!email || !password) {
+    res.status(400).json({ message: 'Email and password are required.' });
+    return;
+  }
+
+  const user = GlobalConstant.userList.find(
+    (candidate) =>
+      candidate.email.toLowerCase() === String(email).toLowerCase() &&
+      candidate.password === password,
+  );
+
+  if (!user) {
+    res.status(401).json({ message: 'Invalid email or password.' });
+    return;
+  }
+
+  // Never send the password back to the client.
+  const { password: _password, ...publicUser } = user;
+  res.json({ message: 'Login successful', user: publicUser });
+});
 
 /**
  * Serve static files from /browser

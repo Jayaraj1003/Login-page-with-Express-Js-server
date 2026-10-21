@@ -1,0 +1,93 @@
+<div class="home-shell">
+  <nav class="navbar navbar-expand bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 mb-0" routerLink="/home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">NORTHSTAR<span class="brand-subtitle">WORKSPACE</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="d-none d-sm-inline text-secondary small">
+          Signed in as <strong class="text-dark">{{ currentUser?.fullName || 'Member' }}</strong>
+        </span>
+        <span class="badge rounded-pill role-badge">
+          {{ isAdmin ? 'Administrator' : 'Member' }}
+        </span>
+        <button type="button" class="btn btn-sm btn-outline-primary" (click)="onLogout()">
+          Sign out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <section class="welcome-panel p-4 p-lg-5 mb-4 mb-lg-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="eyebrow">YOUR PERSONAL WORKSPACE</span>
+          <h1 class="display-5 fw-semibold mt-3 mb-3">
+            Welcome back, {{ currentUser?.fullName || 'there' }}.
+          </h1>
+          <p class="welcome-copy mb-4">
+            You’re signed in and ready to go. Here’s a quick overview of your account and access.
+          </p>
+          @if (isAdmin) {
+            <a class="btn btn-light btn-lg dashboard-link" routerLink="/admin/dashboard">
+              Open admin dashboard <span aria-hidden="true">→</span>
+            </a>
+          }
+        </div>
+        <div class="col-lg-4 d-none d-lg-flex justify-content-center">
+          <div class="welcome-orbit" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit-core">N</div>
+            <span class="orbit-dot"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Account overview" class="row g-4">
+      <div class="col-md-6">
+        <article class="card overview-card h-100">
+          <div class="card-body p-4">
+            <div class="card-icon account-icon mb-4" aria-hidden="true">01</div>
+            <p class="card-kicker mb-2">ACCOUNT</p>
+            <h2 class="h4 fw-semibold mb-3">Your profile</h2>
+            <p class="text-secondary mb-1">Full name</p>
+            <p class="profile-value mb-3">{{ currentUser?.fullName || 'Not available' }}</p>
+            <p class="text-secondary mb-1">Email address</p>
+            <p class="profile-value mb-0">{{ currentUser?.email || 'Not available' }}</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6">
+        <article class="card overview-card h-100">
+          <div class="card-body p-4">
+            <div class="card-icon access-icon mb-4" aria-hidden="true">02</div>
+            <p class="card-kicker mb-2">ACCESS</p>
+            <h2 class="h4 fw-semibold mb-3">Your workspace access</h2>
+            @if (isAdmin) {
+              <p class="text-secondary mb-4">
+                You have administrator access, including the dashboard and member workspace.
+              </p>
+              <a class="btn btn-outline-primary" routerLink="/admin/dashboard">Go to dashboard</a>
+            } @else {
+              <p class="text-secondary mb-0">
+                Your account has access to the home workspace. Administrator tools are not available
+                for this account.
+              </p>
+            }
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer-note text-center mt-5 mb-0">
+      Signed in securely · Your access is based on your account role
+    </p>
+  </main>
+</div>
+

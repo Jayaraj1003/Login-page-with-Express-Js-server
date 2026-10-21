@@ -1,0 +1,91 @@
+<div class="dash-shell">
+  <nav class="navbar navbar-expand bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 mb-0" routerLink="/home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">NORTHSTAR<span class="brand-subtitle">ADMIN</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="d-none d-sm-inline text-secondary small">
+          Signed in as <strong class="text-dark">{{ currentUser?.fullName || 'Admin' }}</strong>
+        </span>
+        <span class="badge rounded-pill role-badge">Administrator</span>
+        <button type="button" class="btn btn-sm btn-outline-primary" (click)="onLogout()">
+          Sign out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+      <div>
+        <span class="eyebrow">ADMIN CONSOLE</span>
+        <h1 class="display-6 fw-semibold mt-2 mb-1">Dashboard</h1>
+        <p class="text-secondary mb-0">
+          Welcome back, {{ currentUser?.fullName }}. Here’s what’s happening across the workspace.
+        </p>
+      </div>
+      <a class="btn btn-outline-primary" routerLink="/home">Back to home</a>
+    </header>
+
+    <section class="row g-4 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <article class="stat-card">
+          <p class="stat-label">Total members</p>
+          <p class="stat-value">128</p>
+          <p class="stat-trend up">+12 this month</p>
+        </article>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <article class="stat-card">
+          <p class="stat-label">Active sessions</p>
+          <p class="stat-value">34</p>
+          <p class="stat-trend up">+5 today</p>
+        </article>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <article class="stat-card">
+          <p class="stat-label">Projects</p>
+          <p class="stat-value">21</p>
+          <p class="stat-trend">3 in review</p>
+        </article>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <article class="stat-card">
+          <p class="stat-label">Open tasks</p>
+          <p class="stat-value">57</p>
+          <p class="stat-trend down">6 overdue</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card panel-card">
+      <div class="card-body p-4 p-lg-5">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="panel-icon" aria-hidden="true">★</div>
+          <div>
+            <h2 class="h5 fw-semibold mb-1">Admin-only area</h2>
+            <p class="text-secondary small mb-0">This page is protected by the admin route guard.</p>
+          </div>
+        </div>
+        <p class="text-secondary mb-4">
+          You are signed in as an <strong class="text-dark">administrator</strong> with email
+          <code>{{ currentUser?.email }}</code>. Regular members are redirected to the home page by
+          the <code>adminGuard</code> — they only ever see the home workspace.
+        </p>
+        <ul class="access-list mb-0">
+          <li><span>✓</span> Access to the admin dashboard</li>
+          <li><span>✓</span> Access to the home workspace</li>
+          <li><span>✕</span> Regular members cannot open the dashboard</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="footer-note text-center mt-5 mb-0">
+      Admin console · Role-based access enforced by route guards
+    </p>
+  </main>
+</div>
+

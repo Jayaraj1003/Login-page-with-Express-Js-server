@@ -51,6 +51,8 @@ export class Login {
       return;
     }
 
+    console.log("login successful")
+
     this.loading = true;
     const { email, password, remember } = this.loginForm.getRawValue();
 
@@ -59,6 +61,7 @@ export class Login {
         this.loading = false;
         const target = user.role === 'admin' ? '/admin/dashboard' : '/home';
         void this.router.navigateByUrl(target);
+        console.log(target)
       },
       error: (err: HttpErrorResponse) => {
         this.loading = false;
